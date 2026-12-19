@@ -1,0 +1,350 @@
+{
+  "name": "nfl-games",
+  "title": "NFL Game Results since 1999",
+  "description": "NFL home teams won 57% of regular-season games from 1999 to 2018 but only about 53% since 2019, and half in 2020, when stadiums were empty or nearly empty. Every NFL game since the 1999 season, regular season and playoffs to the Super Bowl, with scores, closing betting lines, stadium, roof, weather, starting quarterbacks and coaches, from nflverse. Updated monthly.",
+  "status": "monitored",
+  "version": "2026.12.0",
+  "keywords": [
+    "NFL game results CSV",
+    "NFL scores since 1999",
+    "NFL home field advantage",
+    "Super Bowl results",
+    "NFL schedule data",
+    "NFL point spread closing line",
+    "NFL weather games",
+    "NFL starting quarterbacks by game",
+    "nflverse games",
+    "NFL points per game by season",
+    "NFL playoffs results",
+    "NFL 2026 season"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 (nflverse-data repository); credit nflverse. Game results are facts.",
+      "path": "https://github.com/nflverse/nflverse-data"
+    }
+  ],
+  "sources": [
+    {
+      "title": "nflverse, nflverse-data release 'schedules': games.csv (compiled by Lee Sharpe, nfldata)",
+      "path": "https://github.com/nflverse/nflverse-data/releases/tag/schedules"
+    },
+    {
+      "title": "nflverse nfldata, games data documentation",
+      "path": "https://github.com/nflverse/nfldata/blob/master/DATASETS.md"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 220,
+    "gate": {
+      "resources": {
+        "games": {
+          "key": "game_id",
+          "minRows": 7400,
+          "maxKeyLoss": 0.01
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "path": "data/games.csv",
+      "name": "games",
+      "title": "Every NFL game since the 1999 season",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "game_id",
+            "type": "string",
+            "description": "nflverse game id: season, week, away team, home team."
+          },
+          {
+            "name": "season",
+            "type": "integer",
+            "description": "Season (a season's playoffs and Super Bowl fall in the following January and February)."
+          },
+          {
+            "name": "game_type",
+            "type": "string",
+            "description": "REG regular season, WC wild card, DIV divisional, CON conference championship, SB Super Bowl.",
+            "constraints": {
+              "enum": [
+                "REG",
+                "WC",
+                "DIV",
+                "CON",
+                "SB"
+              ]
+            }
+          },
+          {
+            "name": "week",
+            "type": "integer",
+            "description": "Week of the season (playoff weeks follow the regular season)."
+          },
+          {
+            "name": "gameday",
+            "type": "date",
+            "description": "Date of the game."
+          },
+          {
+            "name": "weekday",
+            "type": "string",
+            "description": "Day of the week."
+          },
+          {
+            "name": "gametime",
+            "type": "string",
+            "description": "Kick-off time, US Eastern (HH:MM), where known."
+          },
+          {
+            "name": "away_team",
+            "type": "string",
+            "description": "Away team abbreviation as of that season (for example OAK for the Raiders to 2019 and LV from 2020; SD to 2016 then LAC; STL to 2015 then LA)."
+          },
+          {
+            "name": "away_score",
+            "type": "integer",
+            "description": "Away team's points; blank for games not yet played."
+          },
+          {
+            "name": "home_team",
+            "type": "string",
+            "description": "Home team abbreviation as of that season (see away_team)."
+          },
+          {
+            "name": "home_score",
+            "type": "integer",
+            "description": "Home team's points."
+          },
+          {
+            "name": "location",
+            "type": "string",
+            "description": "Home, or Neutral for games at a neutral site (Super Bowls, international games, and games moved to another stadium)."
+          },
+          {
+            "name": "result",
+            "type": "integer",
+            "description": "Home score minus away score."
+          },
+          {
+            "name": "total",
+            "type": "integer",
+            "description": "Home plus away score."
+          },
+          {
+            "name": "overtime",
+            "type": "integer",
+            "description": "1 if the game went to overtime."
+          },
+          {
+            "name": "away_rest",
+            "type": "integer",
+            "description": "Days since the away team's previous game."
+          },
+          {
+            "name": "home_rest",
+            "type": "integer",
+            "description": "Days since the home team's previous game."
+          },
+          {
+            "name": "spread_line",
+            "type": "number",
+            "description": "Closing point spread, from the home team's side (positive means the home team was favoured), as nflverse gives it."
+          },
+          {
+            "name": "total_line",
+            "type": "number",
+            "description": "Closing over/under line for total points."
+          },
+          {
+            "name": "div_game",
+            "type": "integer",
+            "description": "1 for games between division rivals."
+          },
+          {
+            "name": "roof",
+            "type": "string",
+            "description": "outdoors, dome, closed or open."
+          },
+          {
+            "name": "surface",
+            "type": "string",
+            "description": "Playing surface (grass or a turf brand)."
+          },
+          {
+            "name": "temp",
+            "type": "integer",
+            "description": "Temperature, °F, for outdoor games where known."
+          },
+          {
+            "name": "wind",
+            "type": "integer",
+            "description": "Wind speed, mph, for outdoor games where known."
+          },
+          {
+            "name": "away_qb_name",
+            "type": "string",
+            "description": "Away team's starting quarterback."
+          },
+          {
+            "name": "home_qb_name",
+            "type": "string",
+            "description": "Home team's starting quarterback."
+          },
+          {
+            "name": "away_coach",
+            "type": "string",
+            "description": "Away team's head coach."
+          },
+          {
+            "name": "home_coach",
+            "type": "string",
+            "description": "Home team's head coach."
+          },
+          {
+            "name": "referee",
+            "type": "string",
+            "description": "Referee."
+          },
+          {
+            "name": "stadium_id",
+            "type": "string",
+            "description": "nflverse stadium id."
+          },
+          {
+            "name": "stadium",
+            "type": "string",
+            "description": "Stadium name at the time, as nflverse gives it (a few 2025 international games show the home team's usual stadium)."
+          }
+        ],
+        "primaryKey": [
+          "game_id"
+        ]
+      }
+    },
+    {
+      "path": "data/seasons.csv",
+      "name": "seasons",
+      "title": "Home win share and points per game by regular season",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "season",
+            "type": "integer",
+            "description": "Season."
+          },
+          {
+            "name": "games",
+            "type": "integer",
+            "description": "Regular-season games played at a home stadium (neutral-site games left out)."
+          },
+          {
+            "name": "home_wins",
+            "type": "integer",
+            "description": "Games the home team won."
+          },
+          {
+            "name": "away_wins",
+            "type": "integer",
+            "description": "Games the away team won."
+          },
+          {
+            "name": "ties",
+            "type": "integer",
+            "description": "Tied games."
+          },
+          {
+            "name": "home_win_pct",
+            "type": "number",
+            "description": "Home wins plus half the ties, as a percent of games, 1 decimal."
+          },
+          {
+            "name": "points_per_game",
+            "type": "number",
+            "description": "Average total points per game, 1 decimal."
+          },
+          {
+            "name": "complete",
+            "type": "boolean",
+            "description": "False for a season still being played."
+          }
+        ],
+        "primaryKey": [
+          "season"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "home-win-share",
+      "title": "NFL home teams win less often: 57% of games in 1999-2018, about 53% since 2019",
+      "description": "Share of regular-season games won by the home team each season, 1999 to 2025, counting ties as half (neutral-site games left out). It fell to 50% in 2020, when stadiums were empty or nearly empty.",
+      "resourceName": "seasons",
+      "specType": "plot",
+      "spec": {
+        "height": 320,
+        "marginLeft": 45,
+        "x": {
+          "tickFormat": "d",
+          "label": "Season"
+        },
+        "y": {
+          "grid": true,
+          "label": "Home teams' win share (%)",
+          "domain": [
+            45,
+            65
+          ]
+        },
+        "marks": [
+          {
+            "type": "ruleY",
+            "staticData": [
+              {
+                "y": 50
+              }
+            ],
+            "y": "y",
+            "stroke": "#9ca3af",
+            "strokeDasharray": "4,3"
+          },
+          {
+            "type": "line",
+            "x": "season",
+            "y": "home_win_pct",
+            "stroke": "#111827",
+            "filter": [
+              {
+                "field": "complete",
+                "eq": true
+              }
+            ]
+          },
+          {
+            "type": "dot",
+            "x": "season",
+            "y": "home_win_pct",
+            "fill": "#111827",
+            "r": 2.5,
+            "filter": [
+              {
+                "field": "complete",
+                "eq": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

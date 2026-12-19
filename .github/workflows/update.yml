@@ -1,0 +1,45 @@
+# Re-downloads nflverse's games file (nflverse-data release 'schedules') and rebuilds data/*.csv.
+# nflverse updates the file through the season; this runs on the 1st of each month (07:43 UTC).
+# The fetch fails loudly on an HTTP error or an unexpected response; the build fails on an unexpected header
+# or row; the data gate (datasets/datapressr) blocks a shrunk or broken file. When the data changed it commits to
+# main and opens an issue for an agent to update the quoted figures.
+name: update
+on:
+  schedule:
+    - cron: "43 7 1 * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: update
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch nflverse games
+        run: python3 scripts/fetch.py
+      - name: Build CSVs
+        run: python3 scripts/build.py
+      - uses: datasets/datapressr/.github/actions/data-gate@main
+      - name: Commit to main when the data changed; flag the quoted figures for an agent
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- data/ archive/; then
+            echo "Data unchanged; nothing to do"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ archive/
+          git commit -m "Rebuild from new nflverse games"
+          git push origin HEAD:main
+          if git diff --quiet HEAD~1 -- data/; then exit 0; fi
+          git diff --stat HEAD~1 -- data/ > /tmp/stat.txt
+          gh issue create --title "nfl-games refreshed on $(date -u +%F): update the quoted figures" --body "New NFL results; the data gate passed and it is on main. For an agent (no human review needed): when a season completes (February), update README.md (lede, What stands out), the datapackage.json description and the view title and description (scripts/package.py, then python3 scripts/package.py); during the season only the game count changes, and fact-check each changed number against data/. Diff: $(cat /tmp/stat.txt)"
