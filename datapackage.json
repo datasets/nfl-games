@@ -329,19 +329,6 @@
                 "eq": true
               }
             ]
-          },
-          {
-            "type": "dot",
-            "x": "season",
-            "y": "home_win_pct",
-            "fill": "#111827",
-            "r": 2.5,
-            "filter": [
-              {
-                "field": "complete",
-                "eq": true
-              }
-            ]
           }
         ]
       }
