@@ -221,7 +221,7 @@
           {
             "name": "stadium",
             "type": "string",
-            "description": "Stadium name at the time, as nflverse gives it (a few 2025 international games show the home team's usual stadium)."
+            "description": "Stadium name as nflverse gives it, which can lag a renaming by a season or more (a few 2025 international games show the home team's usual stadium)."
           }
         ],
         "primaryKey": [

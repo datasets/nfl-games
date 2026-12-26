@@ -24,7 +24,7 @@ GAMES = [
     F("temp", "integer", "Temperature, °F, for outdoor games where known."), F("wind", "integer", "Wind speed, mph, for outdoor games where known."),
     F("away_qb_name", "string", "Away team's starting quarterback."), F("home_qb_name", "string", "Home team's starting quarterback."),
     F("away_coach", "string", "Away team's head coach."), F("home_coach", "string", "Home team's head coach."),
-    F("referee", "string", "Referee."), F("stadium_id", "string", "nflverse stadium id."), F("stadium", "string", "Stadium name at the time, as nflverse gives it (a few 2025 international games show the home team's usual stadium)."),
+    F("referee", "string", "Referee."), F("stadium_id", "string", "nflverse stadium id."), F("stadium", "string", "Stadium name as nflverse gives it, which can lag a renaming by a season or more (a few 2025 international games show the home team's usual stadium)."),
 ]
 pkg = {
     "name": "nfl-games",

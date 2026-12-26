@@ -16,6 +16,7 @@ NFL home teams won 57% of regular-season games from 1999 to 2018, but only about
 - **Team codes are those of the season.** When a team moved, its code changed: the Rams are STL to 2015 and LA from 2016, the Chargers SD to 2016 and LAC from 2017, the Raiders OAK to 2019 and LV from 2020. Map the old codes to follow a franchise across seasons. Houston (HOU) joined in 2002.
 - **Neutral-site games are left out of the home share** (Super Bowls, international games, and games moved to another stadium, such as three 49ers games played in Arizona in 2020).
 - **Some international games show the home team's own stadium.** For a few 2025 games played abroad (for example in São Paulo and Dublin) the `stadium` field names the home team's usual stadium; `location` is still Neutral.
+- **Stadium names can be out of date.** nflverse is slow to pick up new names: Washington's stadium is still FedExField in the 2024 and 2025 rows, though it was renamed Northwest Stadium in 2024.
 - **Betting lines are closing lines** as nflverse records them; the spread is from the home team's side.
 - **The current season is incomplete** and flagged in `seasons.csv`.
 
